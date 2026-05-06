@@ -1,0 +1,124 @@
+/* ═══════════════════════════════════════════════════════
+   INDUSTRIES — Dual Marquee
+   ═══════════════════════════════════════════════════════ */
+
+.industries-section {
+  padding: 6rem 0 4rem;
+  background: var(--bg-dark);
+  overflow: hidden;
+}
+
+.industries-heading {
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  color: var(--steel-400);
+  text-align: center;
+  margin-bottom: 3rem;
+  font-weight: 400;
+  font-family: var(--font-primary);
+}
+
+.marquee-container {
+  width: 100vw;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  display: flex;
+  margin-bottom: 1rem;
+}
+
+.marquee-container::before,
+.marquee-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 200px;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.marquee-container::before {
+  left: 0;
+  background: linear-gradient(to right, var(--bg-dark) 0%, transparent 100%);
+}
+
+.marquee-container::after {
+  right: 0;
+  background: linear-gradient(to left, var(--bg-dark) 0%, transparent 100%);
+}
+
+.marquee {
+  display: inline-flex;
+  animation: marqueeScroll 35s linear infinite;
+}
+
+.marquee-reverse {
+  animation: marqueeScrollReverse 40s linear infinite;
+}
+
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 107, 43, 0.25);
+  margin: 0 1.5rem;
+  text-transform: uppercase;
+  transition: var(--transition-smooth);
+  cursor: default;
+  white-space: nowrap;
+}
+
+.marquee-item:hover {
+  color: var(--accent);
+  -webkit-text-stroke: 0px;
+  text-shadow: 0 0 40px var(--accent-glow);
+}
+
+.marquee-item-outline {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.08);
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.marquee-item-outline:hover {
+  color: var(--text-primary);
+  -webkit-text-stroke: 0px;
+  text-shadow: none;
+}
+
+.marquee-dot {
+  font-size: 0.6em;
+  color: var(--accent);
+  opacity: 0.3;
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marqueeScrollReverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+@media (max-width: 768px) {
+  .marquee-item {
+    font-size: 2rem;
+    margin: 0 1rem;
+  }
+  .marquee-item-outline {
+    font-size: 1.5rem;
+  }
+  .marquee-container::before,
+  .marquee-container::after {
+    width: 80px;
+  }
+}

@@ -1,0 +1,103 @@
+/* ── Brochure Download Gate Modal ── */
+.brochure-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.brochure-modal {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 2.5rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 107, 43, 0.2);
+}
+
+.brochure-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--steel-950);
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  color: var(--steel-400);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.brochure-close:hover {
+  color: var(--text-primary);
+  border-color: var(--steel-600);
+}
+
+.brochure-modal-header {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.brochure-icon-wrap {
+  width: 60px;
+  height: 60px;
+  background: var(--accent-subtle);
+  border: 1px solid rgba(255, 107, 43, 0.25);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  margin: 0 auto 1rem;
+}
+
+.brochure-modal-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+}
+
+.brochure-modal-header p {
+  font-size: 0.875rem;
+  color: var(--steel-400);
+  line-height: 1.6;
+}
+
+.brochure-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.brochure-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1rem;
+  gap: 1rem;
+}
+
+.brochure-success h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--text-primary);
+}
+
+.brochure-success p {
+  color: var(--steel-400);
+  font-size: 0.9rem;
+}

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vardham Admin Panel</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0f; --surface: #12121a; --surface2: #1a1a26;
+      --border: #2a2a3a; --text: #e8e8f0; --text-muted: #8888a0;
+      --accent: #c8a45e; --green: #22c55e; --amber: #f59e0b; --red: #ef4444;
+      --radius: 10px;
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .login-container { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; }
+    .login-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 40px; width: 100%; max-width: 400px; }
+    .login-box h1 { font-size: 1.5rem; margin-bottom: 8px; color: var(--accent); }
+    .login-box p { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 24px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 6px; }
+    .form-input { width: 100%; padding: 12px 16px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text); font-size: 0.9rem; outline: none; transition: border-color 0.2s; }
+    .form-input:focus { border-color: var(--accent); }
+    .btn { padding: 12px 24px; border-radius: var(--radius); border: none; font-weight: 600; cursor: pointer; font-size: 0.9rem; transition: all 0.2s; }
+    .btn-primary { background: var(--accent); color: #000; width: 100%; }
+    .btn-primary:hover { filter: brightness(1.1); }
+    .error-msg { color: var(--red); font-size: 0.8rem; margin-top: 8px; }
+
+    /* Dashboard */
+    .dashboard { display: none; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 16px 32px; background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+    .topbar h1 { font-size: 1.1rem; color: var(--accent); }
+    .topbar-right { display: flex; align-items: center; gap: 12px; }
+    .btn-logout { background: transparent; color: var(--text-muted); border: 1px solid var(--border); padding: 8px 16px; font-size: 0.8rem; }
+    .btn-logout:hover { color: var(--red); border-color: var(--red); }
+
+    .tabs { display: flex; gap: 0; background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 32px; }
+    .tab-btn { padding: 14px 24px; background: none; border: none; color: var(--text-muted); font-size: 0.85rem; font-weight: 500; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    .content { padding: 24px 32px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .stats-row { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; flex: 1; min-width: 150px; }
+    .stat-card .stat-value { font-size: 2rem; font-weight: 700; }
+    .stat-card .stat-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
+    th { text-align: left; padding: 14px 16px; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); background: var(--surface2); border-bottom: 1px solid var(--border); }
+    td { padding: 12px 16px; font-size: 0.85rem; border-bottom: 1px solid var(--border); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(200,164,94,0.03); }
+
+    .badge { padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; }
+    .badge-contact { background: rgba(99,102,241,0.15); color: #818cf8; }
+    .badge-plot { background: rgba(200,164,94,0.15); color: var(--accent); }
+    .badge-brochure { background: rgba(34,197,94,0.12); color: #4ade80; }
+    .badge-available { background: rgba(34,197,94,0.15); color: var(--green); }
+    .badge-reserved { background: rgba(245,158,11,0.15); color: var(--amber); }
+    .badge-sold { background: rgba(239,68,68,0.15); color: var(--red); }
+    .badge-desktop { background: rgba(99,102,241,0.1); color: #818cf8; }
+    .badge-mobile { background: rgba(34,197,94,0.1); color: #4ade80; }
+    .badge-tablet { background: rgba(245,158,11,0.1); color: var(--amber); }
+
+    .status-btns { display: flex; gap: 6px; }
+    .status-btn { padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface2); color: var(--text-muted); font-size: 0.7rem; font-weight: 600; cursor: pointer; transition: all 0.2s; text-transform: uppercase; }
+    .status-btn:hover { border-color: var(--text-muted); }
+    .status-btn.active-available { background: rgba(34,197,94,0.2); color: var(--green); border-color: var(--green); }
+    .status-btn.active-reserved { background: rgba(245,158,11,0.2); color: var(--amber); border-color: var(--amber); }
+    .status-btn.active-sold { background: rgba(239,68,68,0.2); color: var(--red); border-color: var(--red); }
+
+    .btn-delete { background: none; border: 1px solid var(--border); color: var(--text-muted); padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 0.75rem; }
+    .btn-delete:hover { border-color: var(--red); color: var(--red); }
+    .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+    .empty-state h3 { margin-bottom: 8px; color: var(--text); }
+    .refresh-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text-muted); padding: 8px 16px; border-radius: var(--radius); cursor: pointer; font-size: 0.8rem; }
+    .refresh-btn:hover { border-color: var(--accent); color: var(--accent); }
+    @media (max-width: 768px) {
+      .topbar, .tabs, .content { padding-left: 16px; padding-right: 16px; }
+      td, th { padding: 10px 8px; font-size: 0.75rem; }
+      .stats-row { flex-direction: column; }
+      .tabs { overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Login Screen -->
+<div id="loginScreen" class="login-container">
+  <div class="login-box">
+    <h1>⚙️ Admin Panel</h1>
+    <p>Vardham Industrial Logistic Park</p>
+    <form id="loginForm">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="loginUser" class="form-input" placeholder="admin" required>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPass" class="form-input" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn btn-primary">Sign In</button>
+      <div id="loginError" class="error-msg"></div>
+    </form>
+  </div>
+</div>
+
+<!-- Dashboard -->
+<div id="dashboard" class="dashboard">
+  <div class="topbar">
+    <h1>⚙️ Vardham Admin</h1>
+    <div class="topbar-right">
+      <span id="adminName" style="color:var(--text-muted);font-size:0.8rem;"></span>
+      <button class="btn btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('inquiries', this)">📩 Inquiries</button>
+    <button class="tab-btn" onclick="switchTab('plots', this)">📋 Plots</button>
+    <button class="tab-btn" onclick="switchTab('visitors', this)">👥 Visitors</button>
+  </div>
+  <div class="content">
+    <!-- Inquiries Tab -->
+    <div id="tab-inquiries" class="tab-panel active">
+      <div class="stats-row" id="inquiryStats"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h2 style="font-size:1rem;">All Inquiries</h2>
+        <button class="refresh-btn" onclick="loadInquiries()">↻ Refresh</button>
+      </div>
+      <div id="inquiriesTable"></div>
+    </div>
+    <!-- Plots Tab -->
+    <div id="tab-plots" class="tab-panel">
+      <div class="stats-row" id="plotStats"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h2 style="font-size:1rem;">All Plots</h2>
+        <button class="refresh-btn" onclick="loadPlots()">↻ Refresh</button>
+      </div>
+      <div id="plotsTable"></div>
+    </div>
+    <!-- Visitors Tab -->
+    <div id="tab-visitors" class="tab-panel">
+      <div class="stats-row" id="visitorStats"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h2 style="font-size:1rem;">Recent Visitors</h2>
+        <button class="refresh-btn" onclick="loadVisitors()">↻ Refresh</button>
+      </div>
+      <div id="visitorsTable"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = window.location.port === '5173' || window.location.port === '5174' ? 'http://localhost:3001/api' : '/api';
+let token = localStorage.getItem('admin_token');
+
+// Check if already logged in
+if (token) { showDashboard(); }
+
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const username = document.getElementById('loginUser').value;
+  const password = document.getElementById('loginPass').value;
+  try {
+    const res = await fetch(`${API}/admin/login`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error);
+    token = data.token;
+    localStorage.setItem('admin_token', token);
+    localStorage.setItem('admin_name', data.username);
+    showDashboard();
+  } catch (err) {
+    document.getElementById('loginError').textContent = err.message || 'Login failed';
+  }
+});
+
+function showDashboard() {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('dashboard').style.display = 'block';
+  document.getElementById('adminName').textContent = localStorage.getItem('admin_name') || 'Admin';
+  loadInquiries();
+  loadPlots();
+  loadVisitors();
+}
+
+function logout() {
+  localStorage.removeItem('admin_token');
+  localStorage.removeItem('admin_name');
+  token = null;
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('dashboard').style.display = 'none';
+}
+
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(`tab-${tab}`).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── Inquiries ──
+async function loadInquiries() {
+  try {
+    const res = await fetch(`${API}/inquiries`, { headers: { Authorization: `Bearer ${token}` } });
+    if (res.status === 401) { logout(); return; }
+    const data = await res.json();
+    const contact = data.filter(i => i.source === 'contact_form').length;
+    const plot = data.filter(i => i.source === 'plot_inquiry').length;
+    const brochure = data.filter(i => i.source === 'brochure_download').length;
+
+    document.getElementById('inquiryStats').innerHTML = `
+      <div class="stat-card"><div class="stat-value">${data.length}</div><div class="stat-label">Total Inquiries</div></div>
+      <div class="stat-card"><div class="stat-value">${contact}</div><div class="stat-label">Contact Form</div></div>
+      <div class="stat-card"><div class="stat-value">${plot}</div><div class="stat-label">Plot Inquiries</div></div>
+      <div class="stat-card"><div class="stat-value" style="color:var(--green)">${brochure}</div><div class="stat-label">Brochure Downloads</div></div>
+    `;
+
+    if (data.length === 0) {
+      document.getElementById('inquiriesTable').innerHTML = '<div class="empty-state"><h3>No inquiries yet</h3><p>Inquiries will appear here when visitors submit forms.</p></div>';
+      return;
+    }
+
+    let html = '<table><thead><tr><th>#</th><th>Name</th><th>Phone</th><th>Email</th><th>Type</th><th>Plot</th><th>Interest</th><th>Message</th><th>Date</th><th></th></tr></thead><tbody>';
+    data.forEach(i => {
+      const date = new Date(i.created_at + 'Z').toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      const typeBadge = i.source === 'plot_inquiry' ? '<span class="badge badge-plot">Plot</span>' : i.source === 'brochure_download' ? '<span class="badge badge-brochure">Brochure</span>' : '<span class="badge badge-contact">Contact</span>';
+      html += `<tr>
+        <td>${i.id}</td><td><strong>${esc(i.name)}</strong></td><td>${esc(i.phone)}</td><td>${esc(i.email) || '—'}</td>
+        <td>${typeBadge}</td><td>${esc(i.plot_id) || '—'}</td><td>${esc(i.interest) || '—'}</td>
+        <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(i.message) || '—'}</td>
+        <td style="white-space:nowrap;">${date}</td>
+        <td><button class="btn-delete" onclick="deleteInquiry(${i.id})">✕</button></td>
+      </tr>`;
+    });
+    html += '</tbody></table>';
+    document.getElementById('inquiriesTable').innerHTML = html;
+  } catch (err) { console.error(err); }
+}
+
+async function deleteInquiry(id) {
+  if (!confirm('Delete this inquiry?')) return;
+  await fetch(`${API}/inquiries/${id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } });
+  loadInquiries();
+}
+
+// ── Plots ──
+async function loadPlots() {
+  try {
+    const res = await fetch(`${API}/plots`);
+    const data = await res.json();
+    const avail = data.filter(p => p.status === 'Available').length;
+    const reserved = data.filter(p => p.status === 'Reserved').length;
+    const sold = data.filter(p => p.status === 'Sold').length;
+
+    document.getElementById('plotStats').innerHTML = `
+      <div class="stat-card"><div class="stat-value">${data.length}</div><div class="stat-label">Total Plots</div></div>
+      <div class="stat-card"><div class="stat-value" style="color:var(--green)">${avail}</div><div class="stat-label">Available</div></div>
+      <div class="stat-card"><div class="stat-value" style="color:var(--amber)">${reserved}</div><div class="stat-label">On Hold</div></div>
+      <div class="stat-card"><div class="stat-value" style="color:var(--red)">${sold}</div><div class="stat-label">Sold</div></div>
+    `;
+
+    let html = '<table><thead><tr><th>Plot ID</th><th>Current Status</th><th>Change Status</th></tr></thead><tbody>';
+    data.sort((a, b) => {
+      const numA = parseInt(a.plot_id.replace('U', ''));
+      const numB = parseInt(b.plot_id.replace('U', ''));
+      return numA - numB;
+    });
+    data.forEach(p => {
+      const badgeClass = p.status === 'Available' ? 'badge-available' : p.status === 'Reserved' ? 'badge-reserved' : 'badge-sold';
+      const label = p.status === 'Reserved' ? 'On Hold' : p.status;
+      html += `<tr>
+        <td><strong>${p.plot_id}</strong></td>
+        <td><span class="badge ${badgeClass}">${label}</span></td>
+        <td><div class="status-btns">
+          <button class="status-btn ${p.status === 'Available' ? 'active-available' : ''}" onclick="updatePlotStatus('${p.plot_id}','Available')">Available</button>
+          <button class="status-btn ${p.status === 'Reserved' ? 'active-reserved' : ''}" onclick="updatePlotStatus('${p.plot_id}','Reserved')">Hold</button>
+          <button class="status-btn ${p.status === 'Sold' ? 'active-sold' : ''}" onclick="updatePlotStatus('${p.plot_id}','Sold')">Sold</button>
+        </div></td>
+      </tr>`;
+    });
+    html += '</tbody></table>';
+    document.getElementById('plotsTable').innerHTML = html;
+  } catch (err) { console.error(err); }
+}
+
+async function updatePlotStatus(plotId, status) {
+  try {
+    await fetch(`${API}/plots/${plotId}/status`, {
+      method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ status })
+    });
+    loadPlots();
+  } catch (err) { console.error(err); }
+}
+
+// ── Visitors ──
+async function loadVisitors() {
+  try {
+    const res = await fetch(`${API}/visitors`, { headers: { Authorization: `Bearer ${token}` } });
+    if (res.status === 401) { logout(); return; }
+    const { visitors, totalCount, todayCount } = await res.json();
+
+    const desktopCount = visitors.filter(v => v.device_type === 'desktop').length;
+    const mobileCount = visitors.filter(v => v.device_type === 'mobile').length;
+
+    document.getElementById('visitorStats').innerHTML = `
+      <div class="stat-card"><div class="stat-value">${totalCount}</div><div class="stat-label">Total Visitors</div></div>
+      <div class="stat-card"><div class="stat-value" style="color:var(--green)">${todayCount}</div><div class="stat-label">Today</div></div>
+      <div class="stat-card"><div class="stat-value" style="color:#818cf8">${desktopCount}</div><div class="stat-label">Desktop (shown)</div></div>
+      <div class="stat-card"><div class="stat-value" style="color:var(--amber)">${mobileCount}</div><div class="stat-label">Mobile (shown)</div></div>
+    `;
+
+    if (visitors.length === 0) {
+      document.getElementById('visitorsTable').innerHTML = '<div class="empty-state"><h3>No visitors yet</h3><p>Visitor data will appear here as people visit the site.</p></div>';
+      return;
+    }
+
+    let html = '<table><thead><tr><th>#</th><th>IP Address</th><th>Device</th><th>Screen</th><th>Referrer</th><th>Date</th></tr></thead><tbody>';
+    visitors.forEach(v => {
+      const date = new Date(v.created_at + 'Z').toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      const deviceBadge = v.device_type === 'mobile' ? '<span class="badge badge-mobile">Mobile</span>' :
+                          v.device_type === 'tablet' ? '<span class="badge badge-tablet">Tablet</span>' :
+                          '<span class="badge badge-desktop">Desktop</span>';
+      html += `<tr>
+        <td>${v.id}</td>
+        <td>${esc(v.ip_address) || '—'}</td>
+        <td>${deviceBadge}</td>
+        <td>${v.screen_width || '—'}px</td>
+        <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(v.referrer) || 'Direct'}</td>
+        <td style="white-space:nowrap;">${date}</td>
+      </tr>`;
+    });
+    html += '</tbody></table>';
+    document.getElementById('visitorsTable').innerHTML = html;
+  } catch (err) { console.error(err); }
+}
+
+// Helper to escape HTML for XSS prevention in admin panel
+function esc(str) {
+  if (!str) return '';
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+</script>
+</body>
+</html>

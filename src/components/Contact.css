@@ -1,0 +1,293 @@
+/* ═══════════════════════════════════════════════════════
+   CONTACT — WhatsApp Integrated Form
+   ═══════════════════════════════════════════════════════ */
+
+.contact-section {
+  padding: var(--section-pad) 0;
+  background: var(--bg-darker);
+  position: relative;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.contact-heading {
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  line-height: 1.1;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.contact-subtext {
+  font-size: 1.05rem;
+  color: var(--steel-300);
+  margin-bottom: 2.5rem;
+  max-width: 480px;
+  line-height: 1.7;
+}
+
+/* Phone Links */
+.contact-numbers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.phone-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--steel-950);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  transition: var(--transition-fast);
+}
+
+.phone-link:hover {
+  border-color: rgba(255, 107, 43, 0.3);
+  background: var(--accent-subtle);
+}
+
+.phone-icon-wrapper {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-subtle);
+  border: 1px solid rgba(255, 107, 43, 0.15);
+  border-radius: 10px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.phone-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-number {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.phone-type {
+  font-size: 0.75rem;
+  color: var(--steel-400);
+  font-weight: 500;
+}
+
+.contact-extras {
+  margin-top: 1rem;
+}
+
+.contact-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Form */
+.contact-form-wrapper {
+  padding: 2.5rem;
+  border-radius: 16px;
+}
+
+.form-heading {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.form-subtext {
+  font-size: 0.9rem;
+  color: var(--steel-400);
+  margin-bottom: 2rem;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.submit-btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: 0.5rem;
+  padding: 1.1rem 2rem;
+}
+
+/* Success State */
+.form-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem 2rem;
+  gap: 1rem;
+}
+
+.success-icon {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--green);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  font-weight: 700;
+  box-shadow: 0 0 30px var(--green-glow);
+}
+
+.form-success h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--text-primary);
+}
+
+.form-success p {
+  color: var(--steel-400);
+  font-size: 0.95rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form-wrapper {
+    padding: 1.75rem;
+  }
+}
+
+/* ── Brochure Download Gate Modal ── */
+.brochure-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.brochure-modal {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 2.5rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 107, 43, 0.2);
+}
+
+.brochure-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--steel-950);
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  color: var(--steel-400);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.brochure-close:hover {
+  color: var(--text-primary);
+  border-color: var(--steel-600);
+}
+
+.brochure-modal-header {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.brochure-icon-wrap {
+  width: 60px;
+  height: 60px;
+  background: var(--accent-subtle);
+  border: 1px solid rgba(255, 107, 43, 0.25);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  margin: 0 auto 1rem;
+}
+
+.brochure-modal-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+}
+
+.brochure-modal-header p {
+  font-size: 0.875rem;
+  color: var(--steel-400);
+  line-height: 1.6;
+}
+
+.brochure-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.brochure-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1rem;
+  gap: 1rem;
+}
+
+.brochure-success h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--text-primary);
+}
+
+.brochure-success p {
+  color: var(--steel-400);
+  font-size: 0.9rem;
+}
+

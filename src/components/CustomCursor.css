@@ -1,0 +1,75 @@
+/* ═══════════════════════════════════════════════════════
+   CUSTOM CURSOR — Dual Ring
+   ═══════════════════════════════════════════════════════ */
+
+/* Hide default cursor on desktop */
+@media (hover: hover) and (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
+}
+
+.cursor-outer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  margin-left: -18px;
+  margin-top: -18px;
+  transition: width 0.3s var(--ease-out-expo),
+              height 0.3s var(--ease-out-expo),
+              margin 0.3s var(--ease-out-expo),
+              border-color 0.3s ease,
+              background 0.3s ease;
+  will-change: transform;
+  mix-blend-mode: difference;
+}
+
+.cursor-outer.hovering {
+  width: 56px;
+  height: 56px;
+  margin-left: -28px;
+  margin-top: -28px;
+  background: rgba(255, 107, 43, 0.08);
+  border-color: var(--accent);
+}
+
+.cursor-inner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  margin-left: -3px;
+  margin-top: -3px;
+  transition: width 0.2s ease,
+              height 0.2s ease,
+              margin 0.2s ease,
+              opacity 0.2s ease;
+  will-change: transform;
+}
+
+.cursor-inner.hovering {
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  margin-top: -2px;
+  opacity: 0.5;
+}
+
+/* Hide on mobile/touch */
+@media (hover: none) or (pointer: coarse) {
+  .cursor-outer,
+  .cursor-inner {
+    display: none !important;
+  }
+}

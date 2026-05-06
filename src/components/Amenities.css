@@ -1,0 +1,109 @@
+/* ═══════════════════════════════════════════════════════
+   AMENITIES — Infrastructure Cards
+   ═══════════════════════════════════════════════════════ */
+
+.amenities-section {
+  padding: var(--section-pad) 0;
+  background: var(--bg-darker);
+  position: relative;
+}
+
+.amenities-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.amenities-header .section-subtitle {
+  margin: 0 auto;
+}
+
+.amenities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.amenity-card {
+  background: var(--steel-950);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.amenity-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.amenity-card:hover {
+  border-color: rgba(255, 107, 43, 0.2);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+}
+
+.amenity-card:hover::before {
+  opacity: 1;
+}
+
+.amenity-icon-wrapper {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-subtle);
+  border: 1px solid rgba(255, 107, 43, 0.12);
+  border-radius: 16px;
+  color: var(--accent);
+  margin: 0 auto 1.5rem;
+  transition: var(--transition-smooth);
+}
+
+.amenity-card:hover .amenity-icon-wrapper {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  transform: scale(1.05);
+}
+
+.amenity-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.amenity-desc {
+  font-size: 0.9rem;
+  color: var(--steel-400);
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .amenities-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .amenities-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .amenity-card {
+    padding: 2rem 1.5rem;
+  }
+}
